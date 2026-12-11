@@ -1,0 +1,24 @@
+[Unit]
+Description=Comparator, the Hopper Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Its own user, with nothing but its own folder (/var/lib/comparator) to write to.
+DynamicUser=yes
+StateDirectory=comparator
+ExecStart=/opt/comparator/comparator
+# Readable by root only; systemd reads it before the bot starts.
+EnvironmentFile=/etc/comparator.env
+Restart=on-failure
+RestartSec=60
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

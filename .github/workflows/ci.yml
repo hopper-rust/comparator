@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+
+  # Builds the bot for 64-bit ARM Linux (the Raspberry Pi) and puts it in the `latest` release.
+  release:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --locked
+      - run: tar czf comparator-aarch64-linux.tar.gz -C target/release comparator
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Bot (latest main)" --notes "Built from main for 64-bit ARM Linux. Not a versioned release." --prerelease
+          gh release upload latest comparator-aarch64-linux.tar.gz --clobber
