@@ -35,7 +35,7 @@ pub fn check(site: &Site, c: &Checked) -> CreateEmbed {
     let (verdict, color) = match c.report.verdict.as_str() {
         "easy" => ("Easy to port", GREEN),
         "partial" => ("Partly portable", YELLOW),
-        "needs_a_person" => ("Needs a person", ORANGE),
+        "needs_a_person" => ("Hard to port", ORANGE),
         "cant_port" => ("Can't be ported", RED),
         _ => ("No verdict", ORANGE),
     };
