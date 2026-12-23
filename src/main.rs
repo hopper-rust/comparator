@@ -20,8 +20,8 @@ use std::time::Duration;
 const GITHUB: &str = "https://api.github.com";
 /// How often GitHub is asked. It allows 60 requests an hour without an account.
 const EVERY: Duration = Duration::from_secs(5 * 60);
-/// The first one's pull requests are shown as `#12`, the others' as `ports#12`.
-const REPOS: &str = "hopper-rust/hopper,hopper-rust/ports,hopper-rust/comparator";
+/// The first one's pull requests are shown as `#12`, the others' as `comparator#12`.
+const REPOS: &str = "hopper-rust/hopper,hopper-rust/comparator";
 
 struct Feed {
     channel: ChannelId,
