@@ -61,23 +61,6 @@ pub struct Side {
 }
 
 #[derive(Deserialize)]
-struct Ports {
-    ports: Vec<Port>,
-}
-
-#[derive(Deserialize)]
-pub struct Port {
-    pub horizon: PortHorizon,
-}
-
-#[derive(Deserialize)]
-pub struct PortHorizon {
-    pub name: String,
-    pub builds: Option<String>,
-    pub download: Option<String>,
-}
-
-#[derive(Deserialize)]
 struct Failed {
     error: String,
 }
@@ -119,10 +102,6 @@ impl Site {
 
     pub async fn check(&self, target: &str) -> Result<Checked, String> {
         self.get("api/check", &[("mod", target)]).await
-    }
-
-    pub async fn ports(&self) -> Result<Vec<Port>, String> {
-        self.get::<Ports>("api/ports", &[]).await.map(|p| p.ports)
     }
 
     pub async fn library(&self) -> Result<Library, String> {
