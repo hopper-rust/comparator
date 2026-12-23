@@ -1,6 +1,6 @@
 //! The slash commands, as the embeds they answer with.
 
-use crate::site::{find, short, Checked, Entry, Port, Side, Site};
+use crate::site::{find, short, Checked, Entry, Side, Site};
 use crate::text::{cut, plain};
 use serenity::all::{AutocompleteChoice, CommandOptionType, CreateCommand, CreateCommandOption, CreateEmbed, CreateEmbedFooter};
 
@@ -19,7 +19,6 @@ pub fn all() -> Vec<CreateCommand> {
         CreateCommand::new("library")
             .description("What a Minecraft, Fabric or NeoForge name becomes in Horizon and Sunrise")
             .add_option(text("name", "A class or method, like Mob.isAlive").set_autocomplete(true)),
-        CreateCommand::new("ports").description("The finished ports"),
     ]
 }
 
@@ -100,23 +99,4 @@ pub fn library(site: &Site, entries: &[Entry], asked: &str) -> CreateEmbed {
         e = e.field("Also covers", cut(&text, 1000), false);
     }
     e
-}
-
-pub fn ports(site: &Site, ports: &[Port]) -> CreateEmbed {
-    let mut text = String::new();
-    for p in ports {
-        let h = &p.horizon;
-        let name = match h.download.as_ref().filter(|u| u.starts_with("https://")) {
-            Some(url) => format!("**[{}]({url})**", plain(&h.name)),
-            None => format!("**{}**", plain(&h.name)),
-        };
-        let builds = h.builds.as_ref().map_or_else(String::new, |b| format!(" · {}", plain(b)));
-        let line = format!("{name}{builds}\n");
-        if text.chars().count() + line.chars().count() > 3500 {
-            text.push_str("…\n");
-            break;
-        }
-        text.push_str(&line);
-    }
-    embed(ORANGE).title("Finished ports").url(site.link("ports")).description(text)
 }

@@ -51,10 +51,6 @@ impl Bot {
                 Ok(entries) => commands::library(&self.site, &entries, asked),
                 Err(e) => commands::failed(&e),
             },
-            "ports" => match self.site.ports().await {
-                Ok(list) => commands::ports(&self.site, &list),
-                Err(e) => commands::failed(&e),
-            },
             _ => commands::failed("That command doesn't exist anymore."),
         }
     }
@@ -169,7 +165,6 @@ async fn ask(site: &site::Site, command: &str, asked: &str) -> Result<CreateEmbe
     Ok(match command {
         "check" => commands::check(site, &site.check(asked).await?),
         "library" => commands::library(site, &site.library().await?, asked),
-        "ports" => commands::ports(site, &site.ports().await?),
         _ => return Err(format!("there's no /{command}")),
     })
 }

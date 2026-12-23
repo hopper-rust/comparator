@@ -6,7 +6,6 @@ Comparator is the Discord bot of [Hopper](https://github.com/hopper-rust/hopper)
 |---|---|
 | `/check <mod>` | Can this mod be ported? Takes a Modrinth link or name. |
 | `/library <name>` | What a Minecraft or mod loader name becomes in Horizon and Sunrise. |
-| `/ports` | The finished ports. |
 
 It also posts merged pull requests in one channel, without notifying anyone.
 
