@@ -29,7 +29,7 @@ cargo run -- --ask check sodium
 cargo run -- --preview 2026-12-01T00:00:00Z
 ```
 
-[deploy](deploy) has what a Raspberry Pi needs to run it.
+[deploy](deploy) has what a Linux server needs to run it.
 
 ## License
 
