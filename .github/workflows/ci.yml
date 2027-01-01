@@ -42,5 +42,5 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Bot (latest main)" --notes "Built from main for 64-bit Linux, x86 and ARM. Not a versioned release." --prerelease
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Bot (latest main)" --notes "Built from main for 64-bit Linux, x86 and ARM. Not a versioned release." --prerelease || gh release view latest >/dev/null
           gh release upload latest comparator-${{ matrix.arch }}-linux.tar.gz --clobber
